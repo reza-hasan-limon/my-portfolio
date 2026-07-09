@@ -1,0 +1,14 @@
+import asyncio
+import websockets
+import json
+
+async def stream_poses():
+    uri = "ws://localhost:8000/ws/pose/stream"
+    async with websockets.connect(uri) as websocket:
+        while True:
+            data = await websocket.recv()
+            poses = json.loads(data)
+            print(f"Received poses: {len(poses['persons'])} persons detected")
+
+# Run the streaming client
+asyncio.run(stream_poses())
